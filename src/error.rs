@@ -933,11 +933,11 @@ where
         let unerased = unsafe { unerased_ref.deref() };
         Some(Ref::new(&unerased._object.context).cast::<()>())
     } else if TypeId::of::<E>() == target {
+        None
+    } else {
         let unerased_ref = e.cast::<ErrorImpl<ContextError<C, E>>>();
         let unerased = unsafe { unerased_ref.deref() };
         Some(Ref::new(&unerased._object.error).cast::<()>())
-    } else {
-        None
     }
 }
 
